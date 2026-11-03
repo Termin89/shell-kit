@@ -71,12 +71,23 @@ export function connectRouter<S extends AppState>(
   applyPath(port.path);
 
   // shell → URL: клики по навигации, кросс-модульные переходы.
+  // Толкаем реальную смену модуля (lastId гасит эхо прочих событий
+  // состояния); корневой «/» (urlId === null) — не препятствие:
+  // прежде требование urlId !== null держало URL на «/» после
+  // холодного старта, пока какой-нибудь переход не давал адресу
+  // непустой первый сегмент. Стартовое значение lastId не толкается:
+  // загрузка на «/» не захватывает адрес под стартовый модуль.
   // На гейт-сегменте молчим: адрес принадлежит гейту, вернёт приложение
   // (вход/выход), а не каждое изменение состояния.
+  let lastId = shell.getState().activeModule;
   const offState = shell.subscribe((state) => {
     const id = state.activeModule;
+    if (id === lastId) {
+      return;
+    }
+    lastId = id;
     const urlId = firstSegment(port.path);
-    if (id !== null && urlId !== null && urlId !== id && !gate.has(urlId)) {
+    if (id !== null && urlId !== id && (urlId === null || !gate.has(urlId))) {
       port.push(`/${id}`);
     }
   });
