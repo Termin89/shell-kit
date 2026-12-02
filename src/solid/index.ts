@@ -41,7 +41,15 @@ export type {
 
 // ----- Router-связки -----
 
-export { RouterContext, RouterProvider, useModuleRoute, useNavigate, usePath, useRouter } from "./router";
+export {
+  RouterContext,
+  RouterProvider,
+  useModuleRoute,
+  useNavigate,
+  usePath,
+  useRouter,
+  useScrollResetOnNavigate,
+} from "./router";
 export type {
   ModuleRoute,
   NavigateOptions,

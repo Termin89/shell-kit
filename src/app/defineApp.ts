@@ -58,7 +58,7 @@ export function defineApp<S extends AppState = AppState, M = unknown>(
     router?.mode === "memory"
       ? createMemoryHistory()
       : createBrowserHistory(router?.basename),
-    { gate: router?.gate },
+    { gate: router?.gate, scroll: router?.scroll },
   );
 
   const handle: AppHandle<S, M> = {

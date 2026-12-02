@@ -1,6 +1,8 @@
 import type { AppState, Shell } from "../core";
 import { createBrowserHistory } from "./history";
 import type { RouterPort } from "./port";
+import { connectScrollReset } from "./scroll";
+import type { RouterScrollPolicy } from "./scroll";
 
 /**
  * connectRouter — петля синхронизации activeModule ↔ первый сегмент
@@ -25,6 +27,9 @@ import type { RouterPort } from "./port";
  * Подключать до shell.bootstrap: deep-link применяется к состоянию
  * до резолва сессии (патч bootstrap мержится поверх, activeModule
  * не затирает).
+ *
+ * Прокрутка — третья подписка на порт (scroll.ts): стандарт «каждая
+ * смена пути начинается сверху», по умолчанию; опция scroll.
  */
 
 /** Опции connectRouter. */
@@ -34,6 +39,14 @@ export interface RouterOptions {
    * не резолвятся в activeModule и не перетираются петлёй.
    */
   readonly gate?: readonly string[];
+  /**
+   * Прокрутка при навигации. "reset" (дефолт) — стандарт каркаса:
+   * каждая фактическая смена пути начинает вьюху сверху,
+   * history.scrollRestoration = "manual". "native" — каркас прокрутку
+   * не трогает (браузерное восстановление, политика — приложение).
+   * Как работать со скроллами модуля — readme.md, «Прокрутка».
+   */
+  readonly scroll?: RouterScrollPolicy;
 }
 
 export interface RouterConnection {
@@ -52,6 +65,13 @@ export function connectRouter<S extends AppState>(
   options: RouterOptions = {},
 ): RouterConnection {
   const gate = new Set(options.gate ?? []);
+
+  // Прокрутка — та же точка истины (порт), сброс до ререндера вьюхи.
+  // Вне браузера (тесты в node) сбрасывать нечего.
+  const offScroll =
+    options.scroll !== "native" && typeof window !== "undefined"
+      ? connectScrollReset(port)
+      : () => {};
 
   // URL → shell: back/forward браузера, ввод адреса, старт приложения.
   // Гейт-сегменты пропускаем: URL гейта не является выбором модуля.
@@ -97,6 +117,7 @@ export function connectRouter<S extends AppState>(
     disconnect: () => {
       offUrl();
       offState();
+      offScroll();
     },
   };
 }

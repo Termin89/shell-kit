@@ -178,5 +178,7 @@ hasRuntimeGuard(declaration, "detail"); // true → «guard?» в тулaх
 ## См. также
 
 - [../../router/readme.md](../../router/readme.md) — порт, matchPath,
-  useModuleRoute (хвосты модуля);
+  useModuleRoute (хвосты модуля), стандарт прокрутки при навигации
+  (смена состояния по пути начинается сверху; внутренние скролл-колонки —
+  `useScrollResetOnNavigate`, раздел «Прокрутка»);
 - [../readme.md](../readme.md) — контракт модуля, defineModule.

@@ -34,7 +34,7 @@ const app = defineApp<UkonState, NavMeta>({
       load: () => import("../ui/pages/feed/module") },
   ],
   services: { baseUrl, getToken, mockFlags },   // готовые значения
-  router: { mode: "url", basename, gate: AUTH_GATE_SEGMENTS },
+  router: { mode: "url", basename, gate: AUTH_GATE_SEGMENTS, scroll: "reset" },
   errors: (a) => setupErrorHandling(a.shell, a.port),
   auth: { screen: AuthScreen, splash: <Splash />, onSuccess: replaceGate },
   dev: DEV_TOOLS_ENABLED ? { enabled: true, tools: DevPanel,
@@ -52,6 +52,12 @@ createRoot(el).render(<StrictMode><app.Root /></StrictMode>);
   мета читается из декларации (`useApp().definition.modules`).
 - **services / router.gate / basename** — значения готовые: env-обвязка
   (VITE_*, конвенции проекта) — до вызова, ядро к ней не прибито.
+- **router.scroll** — стандарт прокрутки: `"reset"` (дефолт) — каждая
+  смена пути начинается сверху, на любом уровне и любым способом
+  (push / replace / back-forward), `scrollRestoration = manual`;
+  `"native"` — каркас не трогает. Внутренние скролл-колонки — хук
+  `useScrollResetOnNavigate`; как работать со скроллами модуля —
+  [../router/readme.md](../router/readme.md), «Прокрутка».
 - **errors** — хук подписки на шину ошибок; вызывается строго до
   bootstrap: ни один запрос не проходит мимо хендлера.
 - **auth.onSuccess** — до retryBootstrap: replace гейт-адреса на

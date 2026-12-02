@@ -1,4 +1,10 @@
-import { useCallback, useContext, useSyncExternalStore } from "react";
+import {
+  useCallback,
+  useContext,
+  useLayoutEffect,
+  useSyncExternalStore,
+} from "react";
+import type { RefObject } from "react";
 import { RouterContext } from "./context";
 import type { RouterPort } from "./port";
 
@@ -98,4 +104,29 @@ export function useModuleRoute(moduleId: string): ModuleRoute {
     [port, base],
   );
   return { path, navigate };
+}
+
+/**
+ * useScrollResetOnNavigate — стандарт прокрутки для внутреннего
+ * скролл-контейнера. Документ при навигации сбрасывает сам каркас
+ * (connectRouter, scroll: "reset"); колонке, которая играет роль
+ * страницы (экран, запертый на высоту вьюпорта: h-dvh + overflow-y-auto
+ * на колонке; панель во всю высоту), то же правило даёт хук: после
+ * коммита вьюхи нового пути, до первой отрисовки кадра, контейнер
+ * наверх. Владение — компонент: контейнер, где позицию намеренно
+ * сохраняют (список чатов рядом с перепиской), хук просто не ставят —
+ * исключение явное, его видно в коде. Правила — readme.md, «Прокрутка».
+ *
+ * @example
+ * const column = useRef<HTMLElement>(null)
+ * useScrollResetOnNavigate(column)
+ * return <main ref={column} className="h-dvh overflow-y-auto">…</main>
+ */
+export function useScrollResetOnNavigate(
+  ref: RefObject<HTMLElement | null>,
+): void {
+  const path = usePath();
+  useLayoutEffect(() => {
+    ref.current?.scrollTo(0, 0);
+  }, [path, ref]);
 }

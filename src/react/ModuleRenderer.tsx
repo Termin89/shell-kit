@@ -163,6 +163,9 @@ export const ModuleRenderer = ({
         : pageTransition;
   // Смена модуля пересоздаёт boundary по ключу → обёртка монтируется
   // заново → CSS-анимация запускается сама, без ключей и state.
+  // Прокрутку при этом сбрасывает не ремонт, а стандарт роутера
+  // (connectRouter, scroll: "reset"): внутри модуля DOM не пересоздаётся,
+  // а вьюха всё равно начинается сверху — см. src/router/readme.md.
   const animate = enterVariant !== undefined && !firstRender.current;
 
   const ModuleComponent = getModuleComponent(shell, targetId);

@@ -1,6 +1,10 @@
 import type { ComponentType, ReactNode } from "react";
 import type { AppState, ModuleConfig, ServicesConfig, Shell } from "../core";
-import type { RouterConnection, RouterPort } from "../router";
+import type {
+  RouterConnection,
+  RouterPort,
+  RouterScrollPolicy,
+} from "../router";
 
 /**
  * Типы слоя app: декларация приложения (defineApp) и инстанс.
@@ -29,6 +33,12 @@ export interface AppRouterConfig {
   readonly basename?: string;
   /** Гейт-сегменты: первые сегменты вне реестра (auth-роуты). */
   readonly gate?: readonly string[];
+  /**
+   * Прокрутка при навигации: "reset" (дефолт — стандарт каркаса, каждая
+   * смена пути начинается сверху) | "native" (каркас не трогает).
+   * Правила для скроллов модуля — src/router/readme.md, «Прокрутка».
+   */
+  readonly scroll?: RouterScrollPolicy;
 }
 
 /** Пропсы auth-экрана: onSuccess — после входа, до retryBootstrap. */

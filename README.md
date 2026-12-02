@@ -149,7 +149,7 @@ props не деструктурируются. Контракт модуля —
 | `shell-kit/errors` | классификация (ErrorKind), шина, хендлеры |
 | `shell-kit/queries` | query-порт, `useServiceQuery`/`useServiceMutation` |
 | `shell-kit/storage` | PersistentMock, медиа (IndexedDB), LS-утилиты |
-| `shell-kit/router` | синхронизация activeModule ↔ URL, `useNavigate` |
+| `shell-kit/router` | синхронизация activeModule ↔ URL, `useNavigate`, стандарт прокрутки при навигации (`useScrollResetOnNavigate` для скролл-колонок) |
 | `shell-kit/ui` | UI-слой: cx, createIcon, Button/Card/Chip/… |
 | `shell-kit/ui/styles.css` | структурные классы UI-слоя (токены — в theme.css проекта) |
 
